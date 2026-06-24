@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "yuseiito-static",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-24",
+  "observability": {
+    "enabled": true
+  },
+  "r2_buckets": [
+    {
+      "binding": "BUCKET",
+      "bucket_name": "yuseiito-static"
+    }
+  ],
+  // Custom domain. yuseiito.com is managed in Cloudflare, so this route is
+  // provisioned automatically on deploy.
+  "routes": [
+    {
+      "pattern": "static.yuseiito.com",
+      "custom_domain": true
+    }
+  ]
+}
